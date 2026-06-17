@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HS Blackseed — Diekstrak Berbeda / Extracted Differently</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1628; --navy-2:#0d1f38; --navy-3:#102844;
+    --gold:#c9a24a; --gold-2:#e6c878; --gold-soft:#b8923f;
+    --cream:#f4ead6; --ink:#e8ecf3; --muted:#9fb0c4;
+    --line:rgba(201,162,74,.22); --line-soft:rgba(159,176,196,.14);
+    --green:#1f8a5b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--ink);line-height:1.65;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .gold{color:var(--gold-2)}
+  .eyebrow{font-size:.76rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px}
+
+  /* language switching */
+  body.lang-id .en{display:none}
+  body.lang-en .id{display:none}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold-2),var(--gold-soft));color:#1a1205;font-weight:600;font-size:.95rem;padding:15px 30px;border-radius:50px;text-decoration:none;transition:.25s;border:none;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,162,74,.32)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--cream);display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:50px;text-decoration:none;font-weight:500;font-size:.95rem;transition:.25s}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,22,40,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .logo-mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold-2);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1rem}
+  .logo b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--cream);font-weight:700;letter-spacing:.5px}
+  .logo b span{color:var(--gold-2)}
+  .nav-right{display:flex;align-items:center;gap:22px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:.2s}
+  .nav-links a:hover{color:var(--gold-2)}
+  .lang-toggle{display:flex;border:1px solid var(--line);border-radius:50px;overflow:hidden}
+  .lang-toggle button{background:transparent;border:none;color:var(--muted);padding:7px 14px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:.2s}
+  .lang-toggle button.active{background:var(--gold);color:#1a1205}
+  .nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold-2);padding:9px 18px;border-radius:50px;font-size:.85rem;text-decoration:none;font-weight:600;transition:.2s}
+  .nav-cta:hover{background:var(--gold);color:#1a1205}
+
+  /* HERO */
+  .hero{position:relative;padding:84px 0 90px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 80% 38%,rgba(201,162,74,.16),transparent 46%),radial-gradient(circle at 10% 78%,rgba(30,64,110,.34),transparent 52%),linear-gradient(160deg,#0a1628,#0d1f38 60%,#0a1628)}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center}
+  .hero h1{font-size:3.9rem;line-height:1.05;color:var(--cream);margin-bottom:22px}
+  .hero h1 em{font-style:italic;color:var(--gold-2)}
+  .hero-sub{font-size:1.1rem;color:var(--muted);max-width:520px;margin-bottom:30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-trust{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+  .hero-trust .ht b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-2);font-weight:600;line-height:1}
+  .hero-trust .ht span{font-size:.8rem;color:var(--muted)}
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:460px}
+  .halo{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.20),transparent 64%)}
+  .ring{position:absolute;border:1px solid var(--line);border-radius:50%}
+  .ring.r1{width:330px;height:330px}
+  .ring.r2{width:430px;height:430px;border-color:rgba(201,162,74,.10)}
+  .hero-product{position:relative;z-index:3;height:430px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+  .molecule{position:absolute;top:6px;right:0;z-index:4;text-align:center;opacity:.95}
+  .molecule p{font-size:.58rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-top:4px}
+
+  /* SECTIONS */
+  .sec{padding:86px 0}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 54px}
+  .sec-head h2{font-size:2.7rem;color:var(--cream);margin-bottom:16px;line-height:1.12}
+  .sec-head p{color:var(--muted);font-size:1.05rem}
+  .divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 22px}
+
+  /* EXTRACTION (the heart) */
+  .extract{background:var(--navy-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tq-intro{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;margin-bottom:64px}
+  .tq-badge{background:var(--navy-3);border:1px solid var(--line);border-radius:20px;padding:40px;text-align:center}
+  .tq-badge small{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;display:block;margin-top:14px}
+  .tq-badge b{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-2);display:block;line-height:1.1}
+  .tq-intro h2{font-size:2.5rem;color:var(--cream);margin-bottom:16px;line-height:1.14}
+  .tq-intro p{color:var(--muted);margin-bottom:14px}
+  .tq-intro p strong{color:var(--cream);font-weight:600}
+
+  .methods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .method{background:var(--navy-3);border:1px solid var(--line-soft);border-radius:16px;padding:26px 22px;position:relative;transition:.25s}
+  .method.ours{border-color:var(--gold);background:linear-gradient(165deg,rgba(201,162,74,.10),var(--navy-3));box-shadow:0 16px 40px rgba(201,162,74,.12)}
+  .method .tag{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+  .method .tag.bad{color:#c98a6a}
+  .method.ours .tag{color:var(--gold-2)}
+  .method h3{font-size:1.45rem;color:var(--cream);margin-bottom:8px;line-height:1.1}
+  .method p{color:var(--muted);font-size:.86rem}
+  .method .mark{position:absolute;top:18px;right:18px;font-size:1rem}
+  .ours-badge{display:inline-block;background:var(--gold);color:#1a1205;font-size:.62rem;font-weight:700;letter-spacing:.12em;padding:3px 10px;border-radius:50px;margin-bottom:10px;text-transform:uppercase}
+  .payoff{text-align:center;max-width:760px;margin:54px auto 0;padding:30px 34px;border:1px solid var(--line);border-radius:18px;background:var(--navy-3)}
+  .payoff p{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--gold-2);font-style:italic;line-height:1.4}
+
+  /* SUPPORTS */
+  .supports{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .support{background:var(--navy-2);border:1px solid var(--line);border-radius:18px;padding:34px 28px;transition:.25s}
+  .support:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .support .ic{width:54px;height:54px;border-radius:14px;background:rgba(201,162,74,.1);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--gold-2)}
+  .support h3{font-size:1.45rem;color:var(--cream);margin-bottom:8px}
+  .support p{color:var(--muted);font-size:.92rem}
+
+  /* TRUST STRIP */
+  .trust-strip{background:var(--navy-3);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
+  .trust-inner{display:flex;justify-content:center;gap:46px;flex-wrap:wrap;align-items:center}
+  .trust-item{display:flex;align-items:center;gap:11px;color:var(--cream);font-size:.94rem;font-weight:500}
+  .trust-item svg{color:var(--gold-2);flex:none}
+
+  /* MOTHER OIL */
+  .story{background:var(--navy-2);border-bottom:1px solid var(--line)}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .story h2{font-size:2.5rem;color:var(--cream);margin-bottom:18px;line-height:1.14}
+  .story p{color:var(--muted);margin-bottom:14px}
+  .story p strong{color:var(--cream);font-weight:600}
+  .flow{display:flex;flex-direction:column;gap:13px}
+  .flow-item{display:flex;align-items:center;gap:16px;background:var(--navy-3);border:1px solid var(--line);border-radius:14px;padding:15px 18px}
+  .flow-num{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600}
+  .flow-item b{color:var(--cream);font-weight:600;font-size:.96rem}
+  .flow-item span{display:block;color:var(--muted);font-size:.84rem}
+
+  /* PRODUCTS */
+  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .prod{background:#fbf7ef;border-radius:20px;padding:0;display:flex;overflow:hidden;transition:.25s;border:1px solid transparent}
+  .prod:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(0,0,0,.4)}
+  .prod-img{flex:none;width:160px;background:linear-gradient(160deg,#f3ece0,#e7dcc8);display:flex;align-items:flex-end;justify-content:center}
+  .prod-img img{width:135px;height:auto;display:block}
+  .prod-body{padding:26px 26px 24px}
+  .prod-tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .prod-body h3{font-size:1.5rem;color:#15233a;margin:5px 0 3px;line-height:1.05}
+  .prod-body .form{color:#7a6a4d;font-size:.8rem;margin-bottom:12px;font-weight:500}
+  .prod-body ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .prod-body li{font-size:.84rem;color:#3a4456;display:flex;gap:8px;align-items:flex-start}
+  .prod-body li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold-soft);margin-top:8px}
+  .prod-cert{font-size:.7rem;color:#8a7a5d;letter-spacing:.03em;border-top:1px solid rgba(0,0,0,.08);padding-top:11px}
+
+  /* CTA */
+  .cta{text-align:center;padding:92px 0}
+  .cta-inner{background:linear-gradient(160deg,var(--navy-3),var(--navy-2));border:1px solid var(--line);border-radius:26px;padding:62px 40px;position:relative;overflow:hidden}
+  .cta-inner::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.18),transparent 65%)}
+  .cta h2{font-size:2.7rem;color:var(--cream);margin-bottom:14px;position:relative}
+  .cta p{color:var(--muted);max-width:520px;margin:0 auto 28px;position:relative}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+  .btn-wa{background:#25d366;color:#fff}
+  .btn-wa:hover{box-shadow:0 12px 30px rgba(37,211,102,.32)}
+
+  /* FOOTER */
+  footer{background:var(--navy);border-top:1px solid var(--line);padding:52px 0 28px}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:30px}
+  .foot-brand{max-width:330px}
+  .foot-brand p{color:var(--muted);font-size:.88rem;margin-top:14px}
+  .foot-col h4{color:var(--cream);font-size:.9rem;margin-bottom:14px;letter-spacing:.05em}
+  .foot-col a,.foot-col p.fl{display:block;color:var(--muted);text-decoration:none;font-size:.85rem;margin-bottom:9px}
+  .foot-col a:hover{color:var(--gold-2)}
+  .disclaimer{background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:15px 20px;margin-top:22px;color:var(--muted);font-size:.76rem;line-height:1.6}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:20px;margin-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.78rem}
+
+  .wa-float{position:fixed;bottom:26px;right:26px;z-index:60;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.4);text-decoration:none;transition:.25s}
+  .wa-float:hover{transform:scale(1.08)}
+
+  @media(max-width:900px){
+    .hero-grid,.tq-intro,.story-grid{grid-template-columns:1fr;gap:40px}
+    .hero h1{font-size:2.9rem}
+    .methods{grid-template-columns:1fr 1fr}
+    .supports,.prod-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hero-visual{min-height:380px}
+    .hero-product{height:360px}
+    .sec-head h2,.story h2,.tq-intro h2,.cta h2{font-size:2.05rem}
+    .prod{flex-direction:column}
+    .prod-img{width:100%;padding:24px 0 0}
+    .prod-img img{width:150px}
+  }
+</style>
+</head>
+<body class="lang-id">
+
+<!-- NAV -->
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#" class="logo"><span class="logo-mark">HS</span><b>HS<span>Blackseed</span></b></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#extraction"><span class="id">Ekstraksi</span><span class="en">Extraction</span></a>
+        <a href="#supports"><span class="id">Manfaat</span><span class="en">Benefits</span></a>
+        <a href="#range"><span class="id">Rangkaian</span><span class="en">The Range</span></a>
+        <a href="#products"><span class="id">Produk</span><span class="en">Products</span></a>
+      </div>
+      <div class="lang-toggle">
+        <button id="btn-id" class="active" onclick="setLang('id')">ID</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="#contact" class="nav-cta"><span class="id">Hubungi Kami</span><span class="en">Contact</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="id">Minyak Jintan Hitam · Ekstraksi SCFE</span><span class="en">Black Seed Oil · SCFE Extraction</span></div>
+      <h1>
+        <span class="id">Jintan hitam yang sama. <em>Cara ekstraksi yang berbeda.</em></span>
+        <span class="en">Same black seed. <em>A different way to extract it.</em></span>
+      </h1>
+      <p class="hero-sub">
+        <span class="id">Kebanyakan minyak jintan hitam diperas dengan cara yang justru merusak senyawa terpentingnya. Kami pakai ekstraksi CO₂ superkritis (SCFE) untuk menjaga Thymoquinone tetap utuh — lebih murni, lebih kuat.</span>
+        <span class="en">Most black seed oils are pressed in ways that damage their most important compound. We use supercritical CO₂ (SCFE) extraction to keep Thymoquinone intact — purer, and more potent.</span>
+      </p>
+      <div class="hero-actions">
+        <a href="#extraction" class="btn"><span class="id">Lihat Bedanya →</span><span class="en">See the Difference →</span></a>
+        <a href="#products" class="btn-ghost"><span class="id">Lihat Produk</span><span class="en">View Products</span></a>
+      </div>
+      <div class="hero-trust">
+        <div class="ht"><b>SCFE</b><span class="id">Ekstraksi CO₂</span><span class="en">CO₂ Extraction</span></div>
+        <div class="ht"><b>100%</b><span class="id">Dari Alam</span><span class="en">From Nature</span></div>
+        <div class="ht"><b>Halal</b><span class="id">& BPOM Terdaftar</span><span class="en">& BPOM Registered</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="halo"></div>
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="molecule">
+        <svg width="86" height="86" viewBox="0 0 100 100" fill="none" stroke="#e6c878" stroke-width="2">
+          <polygon points="50,16 76,32 76,64 50,80 24,64 24,32"/>
+          <line x1="50" y1="16" x2="50" y2="6"/><circle cx="50" cy="4" r="3" fill="#e6c878"/>
+          <line x1="76" y1="32" x2="86" y2="26"/><circle cx="88" cy="25" r="3" fill="#e6c878"/>
+          <line x1="24" y1="32" x2="14" y2="26"/><circle cx="12" cy="25" r="3" fill="#e6c878"/>
+          <line x1="50" y1="80" x2="50" y2="92"/><circle cx="50" cy="94" r="3" fill="#e6c878"/>
+        </svg>
+        <p>Thymoquinone</p>
+      </div>
+      <img class="hero-product" src="https://res.cloudinary.com/dtzykeec3/image/upload/q_auto/f_auto/v1781680820/JH_drop_HS_Pict_qywu3x.png" alt="Black Seed Drop HS">
+    </div>
+  </div>
+</header>
+
+<!-- EXTRACTION — THE HEART -->
+<section class="extract sec" id="extraction">
+  <div class="wrap">
+    <div class="tq-intro">
+      <div class="tq-badge">
+        <svg width="96" height="96" viewBox="0 0 100 100" fill="none" stroke="#e6c878" stroke-width="2">
+          <polygon points="50,18 74,33 74,63 50,78 26,63 26,33"/>
+          <line x1="50" y1="18" x2="50" y2="8"/><circle cx="50" cy="6" r="3.5" fill="#e6c878"/>
+          <line x1="74" y1="33" x2="84" y2="27"/><circle cx="86" cy="26" r="3.5" fill="#e6c878"/>
+          <line x1="26" y1="33" x2="16" y2="27"/><circle cx="14" cy="26" r="3.5" fill="#e6c878"/>
+          <line x1="50" y1="78" x2="50" y2="90"/><circle cx="50" cy="92" r="3.5" fill="#e6c878"/>
+        </svg>
+        <small><span class="id">Senyawa Aktif Utama</span><span class="en">The Key Active Compound</span></small>
+        <b>Thymoquinone</b>
+      </div>
+      <div>
+        <div class="eyebrow"><span class="id">Kenapa Cara Ekstraksi Menentukan Segalanya</span><span class="en">Why Extraction Decides Everything</span></div>
+        <h2><span class="id">Kekuatan jintan hitam ada di satu senyawa.</span><span class="en">The power of black seed lives in one compound.</span></h2>
+        <p>
+          <span class="id"><strong>Thymoquinone</strong> adalah senyawa aktif utama dalam jintan hitam — bagian yang benar-benar bekerja. Sayangnya, senyawa ini rapuh: gampang rusak oleh panas dan pelarut kimia.</span>
+          <span class="en"><strong>Thymoquinone</strong> is the main active compound in black seed — the part that actually does the work. But it's fragile: easily destroyed by heat and chemical solvents.</span>
+        </p>
+        <p>
+          <span class="id">Jadi pertanyaannya bukan cuma "dari jintan hitam mana?" — tapi <strong>"diekstrak dengan cara apa?"</strong> Cara ekstraksi menentukan berapa banyak Thymoquinone yang selamat sampai ke botol.</span>
+          <span class="en">So the real question isn't only "which black seed?" — it's <strong>"how was it extracted?"</strong> The method decides how much Thymoquinone survives to reach the bottle.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-bottom:40px">
+      <div class="divider"></div>
+      <h2 style="font-size:2.2rem"><span class="id">Empat cara mengekstrak. Hanya satu yang menjaga isinya.</span><span class="en">Four ways to extract. Only one protects what matters.</span></h2>
+    </div>
+
+    <div class="methods">
+      <div class="method">
+        <span class="mark">⚠️</span>
+        <div class="tag bad"><span class="id">Pres Dingin</span><span class="en">Cold Press</span></div>
+        <h3><span class="id">Hasil sedikit</span><span class="en">Low yield</span></h3>
+        <p><span class="id">Lembut, tapi banyak senyawa aktif tertinggal di ampas biji. Potensinya terbatas.</span><span class="en">Gentle, but much of the active compound stays trapped in the seed. Limited potency.</span></p>
+      </div>
+      <div class="method">
+        <span class="mark">⚠️</span>
+        <div class="tag bad"><span class="id">Pelarut Kimia</span><span class="en">Chemical Solvent</span></div>
+        <h3><span class="id">Risiko residu</span><span class="en">Residue risk</span></h3>
+        <p><span class="id">Murah dan cepat, tapi berisiko meninggalkan jejak pelarut kimia di dalam minyak.</span><span class="en">Cheap and fast, but risks leaving traces of chemical solvent behind in the oil.</span></p>
+      </div>
+      <div class="method">
+        <span class="mark">⚠️</span>
+        <div class="tag bad"><span class="id">Panas / Uap</span><span class="en">Heat / Steam</span></div>
+        <h3><span class="id">Merusak senyawa</span><span class="en">Degrades the active</span></h3>
+        <p><span class="id">Panas tinggi justru menghancurkan Thymoquinone — senyawa yang paling ingin kita jaga.</span><span class="en">High heat breaks down Thymoquinone — the very compound we want to keep.</span></p>
+      </div>
+      <div class="method ours">
+        <span class="ours-badge"><span class="id">Cara Kami</span><span class="en">Our Way</span></span>
+        <div class="tag"><span class="id">SCFE · CO₂ Superkritis</span><span class="en">SCFE · Supercritical CO₂</span></div>
+        <h3><span class="id">Murni & utuh</span><span class="en">Pure &amp; intact</span></h3>
+        <p><span class="id">Tanpa pelarut kimia. Tanpa panas berlebih. Memisahkan minyak dengan bersih dan menjaga Thymoquinone tetap utuh.</span><span class="en">No chemical solvents. No excess heat. Separates the oil cleanly and keeps Thymoquinone intact.</span></p>
+      </div>
+    </div>
+
+    <div class="payoff">
+      <p><span class="id">"Hasilnya: minyak yang lebih murni, kaya Thymoquinone, tanpa apa pun yang dibuat-buat."</span><span class="en">"The result: a purer oil, rich in Thymoquinone, with nothing artificial."</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IT SUPPORTS -->
+<section class="sec" id="supports">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="divider"></div>
+      <div class="eyebrow"><span class="id">Yang Dibantu</span><span class="en">What It Supports</span></div>
+      <h2><span class="id">Dibuat untuk mendukung keseharian Anda.</span><span class="en">Made to support your everyday.</span></h2>
+      <p><span class="id">Bukan obat — pendamping harian yang membantu tubuh tetap pada kondisi terbaiknya.</span><span class="en">Not a medicine — a daily companion that helps your body stay at its best.</span></p>
+    </div>
+    <div class="supports">
+      <div class="support">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3><span class="id">Daya Tahan Tubuh</span><span class="en">Body Defense</span></h3>
+        <p><span class="id">Membantu mendukung daya tahan tubuh dalam menjalani hari.</span><span class="en">Helps support your body's natural defenses through the day.</span></p>
+      </div>
+      <div class="support">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M6 8c-2 2-2 6 0 8M18 8c2 2 2 6 0 8"/></svg></div>
+        <h3><span class="id">Kenyamanan Pernapasan</span><span class="en">Respiratory Comfort</span></h3>
+        <p><span class="id">Membantu menjaga kenyamanan pernapasan sehari-hari.</span><span class="en">Helps maintain everyday respiratory comfort.</span></p>
+      </div>
+      <div class="support">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div>
+        <h3><span class="id">Respons Terhadap Alergen</span><span class="en">Response to Allergens</span></h3>
+        <p><span class="id">Membantu tubuh menghadapi paparan alergen sehari-hari.</span><span class="en">Helps your body cope with everyday allergen exposure.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="wrap trust-inner">
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="id">Halal Tersertifikasi</span><span class="en">Halal Certified</span></div>
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span class="id">BPOM Terdaftar</span><span class="en">BPOM Registered</span></div>
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C7 7 4 10 4 14a8 8 0 0 0 16 0c0-4-3-7-8-12z"/></svg><span class="id">100% Dari Alam</span><span class="en">100% From Nature</span></div>
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg><span class="id">Oleh CV. Natura Alamindo</span><span class="en">By CV. Natura Alamindo</span></div>
+  </div>
+</div>
+
+<!-- MOTHER OIL / RANGE -->
+<section class="story sec" id="range">
+  <div class="wrap story-grid">
+    <div>
+      <div class="eyebrow"><span class="id">Satu Sumber, Empat Bentuk</span><span class="en">One Source, Four Forms</span></div>
+      <h2><span class="id">Semuanya berawal dari satu minyak induk.</span><span class="en">It all begins with one mother oil.</span></h2>
+      <p>
+        <span class="id">Minyak SCFE paling murni dan paling kuat kami diberi nama <strong>Black Seed Drop</strong>. Inilah minyak induknya.</span>
+        <span class="en">Our purest, most potent SCFE oil has a name: <strong>Black Seed Drop</strong>. This is the mother oil.</span>
+      </p>
+      <p>
+        <span class="id">Dari satu minyak ini lahir seluruh rangkaian — dipadu madu murni, atau dikemas bersama minyak zaitun dalam kapsul. Sumber yang sama. Kekuatan yang sama. Tinggal pilih cara menikmatinya.</span>
+        <span class="en">From this one oil comes the whole range — blended with pure honey, or paired with olive oil in a capsule. Same source. Same strength. You simply choose how to take it.</span>
+      </p>
+    </div>
+    <div class="flow">
+      <div class="flow-item"><div class="flow-num">1</div><div><b><span class="id">Jintan hitam pilihan</span><span class="en">Selected black seed</span></b><span><span class="id">Bahan baku terbaik, dipilih untuk potensinya.</span><span class="en">Finest raw material, chosen for its potency.</span></span></div></div>
+      <div class="flow-item"><div class="flow-num">2</div><div><b><span class="id">Diekstrak dengan SCFE</span><span class="en">Extracted with SCFE</span></b><span><span class="id">CO₂ superkritis — murni, stabil, Thymoquinone terjaga.</span><span class="en">Supercritical CO₂ — pure, stable, Thymoquinone preserved.</span></span></div></div>
+      <div class="flow-item"><div class="flow-num">3</div><div><b><span class="id">Jadi minyak induk: Black Seed Drop</span><span class="en">Becomes the mother oil: Black Seed Drop</span></b><span><span class="id">Bentuk paling murni dan paling kuat.</span><span class="en">The purest, strongest form.</span></span></div></div>
+      <div class="flow-item"><div class="flow-num">4</div><div><b><span class="id">Diracik jadi 4 bentuk</span><span class="en">Crafted into 4 forms</span></b><span><span class="id">Drop, madu sachet, madu botol, dan kapsul.</span><span class="en">Drop, honey sachet, honey bottle, and capsule.</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec" id="products" style="background:var(--navy-2);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="divider"></div>
+      <div class="eyebrow"><span class="id">Rangkaian Produk</span><span class="en">The Product Range</span></div>
+      <h2><span class="id">Satu sumber, empat cara menikmatinya.</span><span class="en">One source, four ways to enjoy it.</span></h2>
+    </div>
+    <div class="prod-grid">
+
+      <div class="prod">
+        <div class="prod-img"><img src="https://res.cloudinary.com/dtzykeec3/image/upload/q_auto/f_auto/v1781680820/JH_drop_HS_Pict_qywu3x.png" alt="Black Seed Drop"></div>
+        <div class="prod-body">
+          <div class="prod-tag"><span class="id">Minyak · Hero</span><span class="en">Oil · Hero</span></div>
+          <h3>Black Seed Drop</h3>
+          <div class="form"><span class="id">Minyak jintan hitam tetes · 30 ml</span><span class="en">Black seed oil drops · 30 ml</span></div>
+          <ul>
+            <li><span class="id">Minyak induk — bentuk paling murni & kuat</span><span class="en">The mother oil — purest &amp; strongest form</span></li>
+            <li><span class="id">Membantu mendukung daya tahan tubuh</span><span class="en">Helps support body defenses</span></li>
+            <li><span class="id">Praktis diteteskan setiap hari</span><span class="en">Simple to take daily, drop by drop</span></li>
+          </ul>
+          <div class="prod-cert"><span class="id">Kategori Jamu · Diekstrak SCFE</span><span class="en">Jamu category · SCFE extracted</span></div>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div class="prod-img"><img src="https://res.cloudinary.com/dtzykeec3/image/upload/q_auto/f_auto/v1781680815/Wilhani_Pict_vfbsym.png" alt="HS Blackseed Honey Sachet"></div>
+        <div class="prod-body">
+          <div class="prod-tag"><span class="id">Madu · Sachet</span><span class="en">Honey · Sachet</span></div>
+          <h3>HS Blackseed Honey <span style="font-size:.62em;color:#9a8a6d">(Wilhani)</span></h3>
+          <div class="form"><span class="id">Madu + jintan hitam · sachet 10 ml</span><span class="en">Honey + black seed · 10 ml sachet</span></div>
+          <ul>
+            <li><span class="id">Madu murni sebagai sumber energi alami</span><span class="en">Pure honey as a natural energy source</span></li>
+            <li><span class="id">Membantu mendukung kenyamanan tubuh</span><span class="en">Helps support everyday comfort</span></li>
+            <li><span class="id">Praktis dibawa: 3× 1–2 sachet/hari</span><span class="en">Easy to carry: 3× 1–2 sachets/day</span></li>
+          </ul>
+          <div class="prod-cert">BPOM TR 246048701 · <span class="id">Kategori Jamu</span><span class="en">Jamu category</span></div>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div class="prod-img"><img src="https://res.cloudinary.com/dtzykeec3/image/upload/q_auto/f_auto/v1781680815/HS_Jintan_hitam_Honey_pcit_ukojqg.png" alt="HS Blackseed Honey Bottle"></div>
+        <div class="prod-body">
+          <div class="prod-tag"><span class="id">Madu · Botol</span><span class="en">Honey · Bottle</span></div>
+          <h3>HS Blackseed Honey <span style="font-size:.62em;color:#9a8a6d">(250 g)</span></h3>
+          <div class="form"><span class="id">Minyak jintan hitam + madu murni · 250 g</span><span class="en">Black seed oil + pure honey · 250 g</span></div>
+          <ul>
+            <li><span class="id">Manisnya madu, dipadu minyak jintan hitam</span><span class="en">Honey's sweetness, paired with black seed oil</span></li>
+            <li><span class="id">Membantu memelihara daya tahan tubuh</span><span class="en">Helps maintain body defenses</span></li>
+            <li><span class="id">Nikmat diseduh: 2× 1–2 sendok makan</span><span class="en">Lovely brewed: 2× 1–2 tablespoons</span></li>
+          </ul>
+          <div class="prod-cert">BPOM TR 213621001 · Halal 17130005921011</div>
+        </div>
+      </div>
+
+      <div class="prod">
+        <div class="prod-img"><img src="https://res.cloudinary.com/dtzykeec3/image/upload/q_auto/f_auto/v1781680815/HS_capsule_pict_hlgmjy.png" alt="HS Blackseed N-O Caps"></div>
+        <div class="prod-body">
+          <div class="prod-tag"><span class="id">Kapsul · 2in1</span><span class="en">Capsule · 2in1</span></div>
+          <h3>HS Blackseed N-O Caps</h3>
+          <div class="form"><span class="id">Zaitun + jintan hitam SCFE · 30/60 kapsul</span><span class="en">Olive + SCFE black seed · 30/60 caps</span></div>
+          <ul>
+            <li><span class="id">Dua minyak alami: zaitun & jintan hitam</span><span class="en">Two natural oils: olive &amp; black seed</span></li>
+            <li><span class="id">Membantu meningkatkan daya tahan tubuh</span><span class="en">Helps boost body defenses</span></li>
+            <li><span class="id">Praktis tanpa rasa: 2× 1–2 kapsul</span><span class="en">Taste-free &amp; easy: 2× 1–2 capsules</span></li>
+          </ul>
+          <div class="prod-cert">BPOM TR 253015131 · Halal · <span class="id">Kategori Jamu</span><span class="en">Jamu category</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta wrap" id="contact">
+  <div class="cta-inner">
+    <h2><span class="id">Rasakan minyak yang diekstrak berbeda.</span><span class="en">Experience oil extracted differently.</span></h2>
+    <p><span class="id">Hubungi kami untuk informasi harga, ketersediaan, dan peluang menjadi reseller HS Blackseed.</span><span class="en">Contact us for pricing, availability, and HS Blackseed reseller opportunities.</span></p>
+    <div class="cta-actions">
+      <a href="https://wa.me/" class="btn btn-wa"><span class="id">Chat via WhatsApp →</span><span class="en">Chat on WhatsApp →</span></a>
+      <a href="https://wa.me/" class="btn-ghost"><span class="id">Jadi Reseller</span><span class="en">Become a Reseller</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo"><span class="logo-mark">HS</span><b>HS<span>Blackseed</span></b></a>
+        <p><span class="id">Minyak jintan hitam premium, diekstrak dengan SCFE untuk menjaga Thymoquinone. Satu minyak induk, empat cara menikmatinya.</span><span class="en">Premium black seed oil, SCFE-extracted to protect Thymoquinone. One mother oil, four ways to enjoy it.</span></p>
+      </div>
+      <div class="foot-col">
+        <h4><span class="id">Produk</span><span class="en">Products</span></h4>
+        <a href="#products">Black Seed Drop</a>
+        <a href="#products">HS Blackseed Honey — Sachet</a>
+        <a href="#products">HS Blackseed Honey — <span class="id">Botol</span><span class="en">Bottle</span></a>
+        <a href="#products">HS Blackseed N-O Caps</a>
+      </div>
+      <div class="foot-col">
+        <h4><span class="id">Jelajahi</span><span class="en">Explore</span></h4>
+        <a href="#extraction"><span class="id">Ekstraksi</span><span class="en">Extraction</span></a>
+        <a href="#supports"><span class="id">Manfaat</span><span class="en">Benefits</span></a>
+        <a href="#range"><span class="id">Rangkaian</span><span class="en">The Range</span></a>
+        <a href="#contact"><span class="id">Hubungi Kami</span><span class="en">Contact</span></a>
+      </div>
+      <div class="foot-col">
+        <h4><span class="id">Diproduksi oleh</span><span class="en">Produced by</span></h4>
+        <p class="fl">CV. Natura Alamindo</p>
+        <p class="fl">Tangerang — Indonesia</p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <span class="id">Produk ini adalah jamu/obat tradisional dan suplemen kesehatan, bukan obat. Manfaat bersifat membantu mendukung kesehatan dan dapat berbeda pada tiap orang. Bukan untuk mengobati, menyembuhkan, atau mencegah penyakit. Gunakan sesuai aturan pakai.</span>
+      <span class="en">This product is a traditional herbal (jamu) and health supplement, not a medicine. Benefits are supportive in nature and may vary between individuals. Not intended to treat, cure, or prevent any disease. Use as directed.</span>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HS Blackseed · Natura Alamindo.</span>
+      <span class="id">Halal · BPOM Terdaftar · 100% Dari Alam</span><span class="en">Halal · BPOM Registered · 100% From Nature</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/" class="wa-float" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4a.5.5 0 0 0 0-.5c0-.1-.5-1.3-.7-1.7s-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11 11 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.6.1c.5-.1 1.4-.6 1.6-1.1s.2-1 .1-1.1z"/></svg>
+</a>
+
+<script>
+  function setLang(l){
+    document.body.classList.remove('lang-id','lang-en');
+    document.body.classList.add('lang-'+l);
+    document.getElementById('btn-id').classList.toggle('active', l==='id');
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    document.documentElement.lang = l;
+  }
+</script>
+
+</body>
+</html>
